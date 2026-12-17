@@ -83,7 +83,7 @@ flowchart LR
 
 ### 1. Depoyu Klonlayın ve Bağımlılıkları Yükleyin
 ```powershell
-git clone https://github.com/KynTr4/velodm.git
+git clone https://github.com/KynTrLabs/velodm.git
 cd velodm
 npm install
 ```

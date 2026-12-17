@@ -91,7 +91,7 @@ flowchart LR
 
 ### 1. Clone & Install Dependencies
 ```powershell
-git clone https://github.com/KynTr4/velodm.git
+git clone https://github.com/KynTrLabs/velodm.git
 cd velodm
 npm install
 ```
