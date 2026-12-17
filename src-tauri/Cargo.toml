@@ -1,6 +1,6 @@
 [package]
 name = "velodm"
-version = "0.1.0"
+version = "0.2.0"
 description = "VeloDM — High-Performance Multi-Segment Download Manager for Windows"
 authors = ["VeloDM"]
 edition = "2021"

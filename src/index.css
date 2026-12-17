@@ -49,6 +49,119 @@ body,
   background: linear-gradient(90deg, #2563EB 0%, #0891B2 100%);
 }
 
+/* ── VeloDM v0.2.0 Micro-Animations (60fps, GPU-composited) ── */
+@keyframes velo-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes velo-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes velo-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes velo-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes velo-pulse-dot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.65);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.12);
+    box-shadow: 0 0 0 6px rgba(6, 182, 212, 0);
+  }
+}
+
+.velo-progress-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.velo-progress-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.34) 50%,
+    transparent 100%
+  );
+  animation: velo-shimmer 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.velo-panel-enter {
+  animation: velo-slide-up 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.velo-view-enter {
+  animation: velo-fade-in 0.18s ease-out both;
+}
+
+.velo-modal-backdrop {
+  animation: velo-fade-in 0.16s ease-out both;
+}
+
+.velo-modal-card {
+  animation: velo-modal-in 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.velo-live-dot {
+  animation: velo-pulse-dot 1.8s ease-in-out infinite;
+}
+
+.velo-task-card {
+  transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.velo-task-card:hover {
+  border-color: rgba(56, 189, 248, 0.35);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .velo-progress-shimmer::after,
+  .velo-panel-enter,
+  .velo-view-enter,
+  .velo-modal-backdrop,
+  .velo-modal-card,
+  .velo-live-dot {
+    animation: none !important;
+  }
+}
+
 /* Custom sleek scrollbar */
 ::-webkit-scrollbar {
   width: 6px;

@@ -50,7 +50,7 @@ export const DownloadDetailPanel: React.FC<DownloadDetailPanelProps> = ({
   const peakSpeed = Math.max(...samples, 0);
 
   return (
-    <section className="shrink-0 bg-[#11151E] border-t border-[#232B3B] px-5 py-3.5">
+    <section className="shrink-0 bg-[#11151E] border-t border-[#232B3B] px-5 py-3.5 velo-panel-enter">
       {/* Header Row */}
       <div className="flex items-center justify-between gap-4 mb-3">
         <div className="flex items-center gap-2.5 min-w-0">
@@ -154,7 +154,11 @@ export const DownloadDetailPanel: React.FC<DownloadDetailPanelProps> = ({
                   })}
                 >
                   <div
-                    className={`h-full transition-all duration-200 ${fillClass}`}
+                    className={`h-full transition-all duration-200 ${fillClass} ${
+                      seg.status === "active" && task.status === "downloading"
+                        ? "velo-progress-shimmer"
+                        : ""
+                    }`}
                     style={{ width: `${segPct}%` }}
                   />
                 </div>

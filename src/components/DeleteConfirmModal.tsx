@@ -17,8 +17,8 @@ export const DeleteConfirmModal: React.FC<DeleteConfirmModalProps> = ({
   const { t } = useI18n();
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="w-full max-w-md rounded-2xl bg-[#161B26] border border-[#232B3B] shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4 velo-modal-backdrop">
+      <div className="w-full max-w-md rounded-2xl bg-[#161B26] border border-[#232B3B] shadow-2xl overflow-hidden velo-modal-card">
         <div className="px-5 py-3.5 bg-[#11151E] border-b border-[#232B3B] flex items-center justify-between">
           <div className="flex items-center gap-2">
             <AlertTriangle className="w-4 h-4 text-[#F59E0B]" />

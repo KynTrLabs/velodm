@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "VeloDM — Download Manager Integration",
   "short_name": "VeloDM",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Otomatik indirme yakalama, video/HLS/DASH akış sniffer ve VeloDM masaüstü entegrasyonu (Firefox / Zen).",
   "browser_specific_settings": {
     "gecko": {

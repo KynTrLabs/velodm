@@ -71,6 +71,9 @@ function StatusBadge({ status }: { status: DownloadStatus }) {
     <span
       className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium border ${styles[status]}`}
     >
+      {status === "downloading" && (
+        <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8] velo-live-dot" />
+      )}
       {status === "completed" && <CheckCircle2 className="w-3 h-3" />}
       {status === "error" && <XCircle className="w-3 h-3" />}
       {statusLabel(status, lang)}
@@ -131,10 +134,10 @@ export const DownloadList: React.FC<DownloadListProps> = ({
           <div
             key={task.id}
             onClick={() => onSelect(task.id)}
-            className={`group rounded-xl px-4 py-3 border transition-all cursor-pointer ${
+            className={`group velo-task-card rounded-xl px-4 py-3 border cursor-pointer ${
               isSelected
-                ? "bg-[#1D2433] border-[#334155] shadow-md shadow-black/25"
-                : "bg-[#161B26] hover:bg-[#1D2433]/80 border-[#232B3B]"
+                ? "bg-[#1D2433] border-[#38BDF8]/45 shadow-md shadow-black/30"
+                : "bg-[#161B26] hover:bg-[#1D2433]/85 border-[#232B3B]"
             }`}
           >
             <div className="flex items-center justify-between gap-4">
@@ -263,7 +266,11 @@ export const DownloadList: React.FC<DownloadListProps> = ({
             {/* Thin Sleek Progress Bar */}
             <div className="mt-2.5 h-1.5 w-full rounded-full bg-[#0B0D12] overflow-hidden">
               <div
-                className={`h-full rounded-full transition-all duration-200 ${barColor}`}
+                className={`h-full rounded-full transition-all duration-200 ${barColor} ${
+                  task.status === "downloading" || task.status === "merging"
+                    ? "velo-progress-shimmer"
+                    : ""
+                }`}
                 style={{ width: `${pct}%` }}
               />
             </div>

@@ -4,7 +4,6 @@ import {
   Archive,
   CheckCircle2,
   Clock,
-  Download,
   FileText,
   Film,
   Folder,
@@ -18,6 +17,7 @@ import {
 import type { DownloadTask, SidebarFilter } from "../types/download";
 import { formatSpeed } from "../lib/format";
 import { useI18n } from "../lib/i18n";
+import veloIcon from "../assets/velodm-icon.png";
 
 interface SidebarProps {
   activeFilter: SidebarFilter;
@@ -164,9 +164,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
     <aside className="w-60 shrink-0 bg-[#11151E] border-r border-[#232B3B] flex flex-col select-none">
       {/* Brand Header */}
       <div className="h-14 px-4 flex items-center gap-2.5 border-b border-[#232B3B]">
-        <div className="w-8 h-8 rounded-lg accent-gradient flex items-center justify-center shadow-lg shadow-[#3B82F6]/20">
-          <Download className="w-4 h-4 text-white stroke-[2.5]" />
-        </div>
+        <img
+          src={veloIcon}
+          alt="VeloDM"
+          className="w-8 h-8 rounded-lg shadow-lg shadow-[#3B82F6]/25 ring-1 ring-white/10"
+        />
         <div className="flex flex-col leading-tight">
           <span className="text-[15px] font-semibold tracking-tight text-[#F3F4F6]">
             VeloDM
@@ -206,7 +208,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <div className="rounded-lg bg-[#161B26] border border-[#232B3B] p-2.5">
           <div className="flex items-center justify-between text-[11px] text-[#9CA3AF] mb-1">
             <span className="flex items-center gap-1.5">
-              <Gauge className="w-3.5 h-3.5 text-[#06B6D4]" />
+              {activeCount > 0 ? (
+                <span className="w-2 h-2 rounded-full bg-[#06B6D4] velo-live-dot" />
+              ) : (
+                <Gauge className="w-3.5 h-3.5 text-[#06B6D4]" />
+              )}
               {t("sidebar.totalSpeed")}
             </span>
             <span className="font-tabular text-[#6B7280]">
