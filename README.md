@@ -174,4 +174,4 @@ cargo build --release --manifest-path src-tauri/Cargo.toml --bin velodm-native-h
 
 VeloDM is licensed under the **MIT License** — see [LICENSE](LICENSE) for details.
 
-Copyright © 2026 **KynTr4**
+Copyright © 2026 **KynTrLabs** (`KynTr4`)
