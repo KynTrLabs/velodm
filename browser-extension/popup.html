@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>VeloDM</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="brand">
+        <div class="logo">V</div>
+        <div>
+          <div class="title">VeloDM</div>
+          <div id="statusText" class="subtitle">Kontrol ediliyor...</div>
+        </div>
+      </div>
+      <div id="statusDot" class="status-dot offline" title="Bağlantı Durumu"></div>
+    </header>
+
+    <main class="content">
+      <!-- Toggle Capture -->
+      <div class="card row">
+        <div>
+          <div class="label">Otomatik İndirme Yakalama</div>
+          <div class="hint">Tarayıcı indirmelerini VeloDM&apos;e aktar</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="captureToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <!-- Current Site Exclusion -->
+      <div class="card">
+        <div class="row" style="margin-bottom: 8px;">
+          <div class="label">Hariç Tutulan Siteler</div>
+          <button id="excludeCurrentBtn" class="btn-secondary">Bu Siteyi Ekle</button>
+        </div>
+        <div id="excludedList" class="chip-list"></div>
+      </div>
+
+      <!-- Detected Page Videos -->
+      <div class="card">
+        <div class="row" style="margin-bottom: 8px;">
+          <div class="label">Sayfadaki Videolar (<span id="mediaCount">0</span>)</div>
+          <button id="openPageMediaBtn" class="btn-accent">Medya İndirici</button>
+        </div>
+        <div id="mediaList" class="media-list">
+          <div class="empty">Bu sayfada henüz video akışı yakalanmadı.</div>
+        </div>
+      </div>
+
+      <!-- HTTP Bridge Fallback Settings -->
+      <details class="card">
+        <summary class="label" style="cursor: pointer;">HTTP Köprü Yedeği (127.0.0.1)</summary>
+        <div class="bridge-form">
+          <input type="number" id="bridgePort" placeholder="17842" />
+          <input type="text" id="bridgeToken" placeholder="VeloDM Ayarlardaki Token" />
+          <button id="saveBridgeBtn" class="btn-accent" style="width: 100%;">Kaydet &amp; Bağlan</button>
+        </div>
+      </details>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

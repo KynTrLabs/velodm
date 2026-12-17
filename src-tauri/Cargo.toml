@@ -1,0 +1,50 @@
+[package]
+name = "velodm"
+version = "0.1.0"
+description = "VeloDM — High-Performance Multi-Segment Download Manager for Windows"
+authors = ["VeloDM"]
+edition = "2021"
+default-run = "velodm"
+
+[lib]
+name = "velodm_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "velodm"
+path = "src/main.rs"
+
+[[bin]]
+name = "velodm-native-host"
+path = "src/bin/native_host.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+tokio-util = { version = "0.7", features = ["rt"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "cookies", "stream", "gzip", "brotli", "deflate", "json"] }
+futures-util = "0.3"
+rusqlite = { version = "0.32", features = ["bundled"] }
+uuid = { version = "1", features = ["v4"] }
+chrono = { version = "0.4", features = ["serde"] }
+axum = { version = "0.7", features = ["ws"] }
+tower-http = { version = "0.6", features = ["cors"] }
+arboard = "3"
+dirs = "5"
+url = "2"
+rand = "0.8"
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+percent-encoding = "2"
+
+[dev-dependencies]
+tempfile = "3"
+sha2 = "0.10"

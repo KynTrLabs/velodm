@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-web/
+src-tauri/target/
+
+# Downloaded media sidecar binaries (fetched via scripts/setup-sidecars.ps1)
+src-tauri/binaries/*.exe
+src-tauri/binaries/yt-dlp-*
+src-tauri/binaries/ffmpeg-*
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Logs & Environment
+*.log
+npm-debug.log*
+.env
+.env.*
+!.env.example
+
+# Local SQLite / runtime artifacts
+*.db
+*.db-wal
+*.db-shm
+bridge.json

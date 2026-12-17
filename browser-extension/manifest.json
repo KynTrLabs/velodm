@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "VeloDM — Download Manager Integration",
+  "short_name": "VeloDM",
+  "version": "0.1.0",
+  "description": "Otomatik indirme yakalama, video/HLS/DASH akış sniffer ve VeloDM masaüstü entegrasyonu.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "downloads",
+    "cookies",
+    "contextMenus",
+    "webRequest",
+    "storage",
+    "tabs",
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "VeloDM",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAx26q3K211tvX1TifYP/nD6Yhd2mRiGRVqkmYf6FkwUGMzESpGJdU1O35dFBkORY9g3rP1I0Znke55A16zYBhadM3OU3T8O8xUOxJ1aFWbvn+ZFjMEggM8zWIcheGv4voba3JxQqA3UhPwhTYt6VZefPyxad+7VOmpc2MO9c5X2Ta8OsrdVVuPgonogNnSsEJ5qZ2q9FprhcbU4yQ5IvTB6ehG2dj8bEkr+dhKAmsjswEpsVc3xHgRRiuHvshGO4tVBTPbvi+n5cII5e0NWiZuu8J+5j0Zbdbqn0uLFHA8Y9HH2cDU2NPvlB4BF9BqBVEZ8hNbHjTPeUYC6vACSVhuwIDAQAB"
+}

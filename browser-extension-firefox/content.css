@@ -1,0 +1,89 @@
+/* VeloDM Floating Video Overlay Button & Quality Menu */
+.velodm-overlay-root {
+  position: fixed;
+  z-index: 2147483647;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  pointer-events: auto;
+}
+
+.velodm-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 9px;
+  border: 1px solid rgba(59, 130, 246, 0.55);
+  background: rgba(11, 13, 18, 0.86);
+  backdrop-filter: blur(8px);
+  color: #f3f4f6;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.velodm-pill-btn:hover {
+  background: linear-gradient(90deg, rgba(59, 130, 246, 0.92), rgba(6, 182, 212, 0.92));
+  border-color: #06b6d4;
+  transform: translateY(-1px);
+}
+
+.velodm-pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #3b82f6, #06b6d4);
+  flex-shrink: 0;
+}
+
+.velodm-menu {
+  margin-top: 6px;
+  min-width: 250px;
+  max-width: 320px;
+  border-radius: 12px;
+  background: rgba(22, 27, 38, 0.96);
+  backdrop-filter: blur(10px);
+  border: 1px solid #232b3b;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+  padding: 6px;
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.velodm-menu.open {
+  display: flex;
+}
+
+.velodm-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #f3f4f6;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.velodm-menu-item:hover {
+  background: #1d2433;
+  border-color: #334155;
+}
+
+.velodm-badge {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(59, 130, 246, 0.2);
+  color: #38bdf8;
+  flex-shrink: 0;
+}
