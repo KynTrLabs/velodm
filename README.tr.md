@@ -134,13 +134,21 @@ cargo build --release --manifest-path src-tauri/Cargo.toml --bin velodm-native-h
 
 ---
 
-## Ekran Görüntüleri
+## Demo & Ekran Görüntüleri
 
-> *Ekran görüntüleri yakında eklenecektir.*
+<div align="center">
+  <img src="./docs/media/velodm-preview.gif" alt="VeloDM Canlı Çok Segmentli İndirme Motoru Demosu" width="100%" />
+</div>
 
-| Ana Panel & Parça Görselleştirici | Medya & Akış İndirici |
+<br />
+
+| Ana Panel & 8 Parçalı Görselleştirici (TR) | Medya & 4K Akış İndirici (`yt-dlp`) |
 | :---: | :---: |
-| *Ekran görüntüsü yer tutucusu* | *Ekran görüntüsü yer tutucusu* |
+| ![VeloDM Ana Panel TR](./docs/media/dashboard-tr.png) | ![VeloDM Medya İndirici](./docs/media/media-downloader-en.png) |
+
+| İngilizce Arayüz (EN) |
+| :---: |
+| ![VeloDM Dashboard EN](./docs/media/dashboard-en.png) |
 
 ---
 

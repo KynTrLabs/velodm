@@ -142,13 +142,21 @@ cargo build --release --manifest-path src-tauri/Cargo.toml --bin velodm-native-h
 
 ---
 
-## Screenshots
+## Demo & Screenshots
 
-> *Screenshots coming soon — add captures of the main download list, IDM-style multi-segment detail panel, Media Downloader view, and Queue & Scheduler view here.*
+<div align="center">
+  <img src="./docs/media/velodm-preview.gif" alt="VeloDM Live Multi-Segment Download Engine Demo" width="100%" />
+</div>
 
-| Main Dashboard & Segment Visualizer | Media & Stream Downloader |
+<br />
+
+| Main Dashboard & 8-Segment Visualizer (EN) | Media & 4K Stream Downloader (`yt-dlp`) |
 | :---: | :---: |
-| *Screenshot placeholder* | *Screenshot placeholder* |
+| ![VeloDM Dashboard EN](./docs/media/dashboard-en.png) | ![VeloDM Media Downloader](./docs/media/media-downloader-en.png) |
+
+| Turkish Interface (TR) |
+| :---: |
+| ![VeloDM Dashboard TR](./docs/media/dashboard-tr.png) |
 
 ---
 
